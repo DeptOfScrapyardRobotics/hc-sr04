@@ -1,6 +1,6 @@
 <?php
 
-namespace DeptOfScrapyardRobotics\Sensors\HCSR04;
+namespace DeptOfScrapyardRobotics\Sensors\HCSR04\Enums;
 
 enum HCSR04Physics: string
 {

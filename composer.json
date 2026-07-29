@@ -2,8 +2,11 @@
     "name": "dept-of-scrapyard-robotics/hc-sr04",
     "description": "Drive HC-SR04 ultrasonic distance sensors over GPIO with PHP",
     "type": "library",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "keywords": [
+        "hc-sr04",
+        "ultrasonic",
+        "rangefinder",
         "framework",
         "scrapyard-io"
     ],
@@ -17,12 +20,14 @@
     ],
     "require": {
         "php": "^8.3",
-        "bare-metal/sensors": "^0.5.0",
-        "waveforms/digital": "^0.5.0"
+        "fabricate/circuits": "^0.6.0",
+        "gpio/contracts": "^0.6.0",
+        "gpio/digital": "^0.6.0",
+        "fabricate/nuts-and-bolts": "^0.6.0"
     },
     "suggest": {
-        "ext-posi": "^0.4.0",
-        "ext-ftdi": "^0.4.0"
+        "microscrap/gpio2": "^0.5.0 - For direct linux-based GPIO",
+        "microscrap/mpsse": "^0.5.0 - For GPIO over an FTDI Serial-to-USB Device"
     },
     "autoload": {
         "psr-4": {
@@ -36,6 +41,16 @@
     },
     "config": {
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "0.6.x-dev"
+        },
+        "scrapyard-io": {
+            "providers": [
+                "DeptOfScrapyardRobotics\\Sensors\\HCSR04\\HCSR04ServiceProvider"
+            ]
+        }
     },
     "minimum-stability": "dev",
     "prefer-stable": true

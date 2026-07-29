@@ -2,15 +2,10 @@
 
 namespace DeptOfScrapyardRobotics\Sensors\HCSR04;
 
-use Exception;
+use Fabricate\Contracts\Circuits\CircuitException;
 
-class HCSR04Exception extends Exception
+class HCSR04Exception extends CircuitException
 {
-    public static function gpioConnectionNotSet(): static
-    {
-        return new static('GPIO Connection not set');
-    }
-
     public static function echoTimedOut(): static
     {
         return new static("Timed out waiting for the echo pin's response");
