@@ -1,13 +1,14 @@
 {
     "name": "dept-of-scrapyard-robotics/hc-sr04",
-    "description": "Drive HC-SR04 ultrasonic distance sensors over GPIO with PHP",
+    "description": "Measure distance with the HC-SR04 ultrasonic sensor over two GPIO pins with scrapyard-io: once, step by step, or on the event loop with each distance as mail.",
     "type": "library",
-    "version": "0.6.0",
+    "version": "0.12.0",
     "keywords": [
         "hc-sr04",
         "ultrasonic",
         "rangefinder",
-        "framework",
+        "distance",
+        "gpio",
         "scrapyard-io"
     ],
     "license": "MIT",
@@ -19,15 +20,23 @@
         }
     ],
     "require": {
-        "php": "^8.3",
-        "fabricate/circuits": "^0.6.0",
-        "gpio/contracts": "^0.6.0",
-        "gpio/digital": "^0.6.0",
-        "fabricate/nuts-and-bolts": "^0.6.0"
+        "php": "~8.4.27||^8.5.12",
+        "gpio/contracts": "^0.12.0",
+        "gpio/integrated-circuits": "^0.12.0",
+        "venusian-voyager/contracts": "^0.12.0",
+        "venusian-voyager/nuts-and-bolts": "^0.12.0",
+        "venusian-voyager/vessel": "^0.12.0"
+    },
+    "require-dev": {
+        "gpio/digital": "^0.12.0",
+        "pestphp/pest": "^5",
+        "venusian-voyager/config": "^0.12.0",
+        "venusian-voyager/io-pools": "^0.12.0"
     },
     "suggest": {
-        "microscrap/gpio2": "^0.5.0 - For direct linux-based GPIO",
-        "microscrap/mpsse": "^0.5.0 - For GPIO over an FTDI Serial-to-USB Device"
+        "gpio/digital": "^0.12.0 - the trig and echo pins",
+        "microscrap/scrapyard-linux": "^0.12.0 - the native driver: GPIO lines on Linux, whose edges the kernel times",
+        "venusian-voyager/io-pools": "^0.12.0 - the event loop attach() puts the sensor on"
     },
     "autoload": {
         "psr-4": {
@@ -36,20 +45,23 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "DeptOfScrapyardRobotics\\Tests\\": "tests/"
+            "DeptOfScrapyardRobotics\\Sensors\\HCSR04\\Tests\\": "tests/"
         }
-    },
-    "config": {
-        "sort-packages": true
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "0.6.x-dev"
+            "dev-main": "0.12.x-dev"
         },
-        "scrapyard-io": {
+        "venusian": {
             "providers": [
-                "DeptOfScrapyardRobotics\\Sensors\\HCSR04\\HCSR04ServiceProvider"
+                "DeptOfScrapyardRobotics\\Sensors\\HCSR04\\Providers\\HCSR04ServiceProvider"
             ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
         }
     },
     "minimum-stability": "dev",
